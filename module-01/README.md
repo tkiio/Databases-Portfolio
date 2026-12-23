@@ -5,20 +5,20 @@ This page collects my Module 1 notes and evidence for the HSBI Databases course.
 ## Personal profile
 I'm Trevor Kiio, a Mechatronics and Automation student at HSBI. I'm from Kenya and have some experience with HTML, C and C++. I've also tried a bit of app development with AI help. In this class I want to get more comfortable with SQL and see how an app stores its data.
 
-## Learning goals
-By the end of this module, you can:
+## Learning goals and evidence
 
-Explain how this class works — the CBL/PBL philosophy, the portfolio-based project work assessment, and the "moving bar" of a first-time course.
+1. Explain the project-based course and portfolio assessment. — [Course notes](#how-the-course-works)
+2. Set up a personal portfolio from the template with clean Git history and ignored secrets. — [Repository and collaborator evidence](evidence/README.md)
+3. Set up and verify the reproducible uv toolchain. — [Toolchain output](uv-check.txt) · [Project configuration](../pyproject.toml) · [Lockfile](../uv.lock)
+4. Explain the difference between embedded and client/server databases with measured evidence. — [Timed local telemetry](evidence/telemetry-queries.txt) · [Shared-server test](../Module06b/README.md#concurrency-result)
+5. Load telemetry and query it from Python using bound parameters. — [Generator](generate_telemetry.py) · [Loader](load_telemetry.py) · [Bound query](query_telemetry.py) · [Output](evidence/telemetry-queries.txt)
+6. Run and verify an LLM-generated query. — [AI query and verification](llm-verification.md)
 
-Set up your personal GitHub portfolio from the course template, with a clean first commit and a .gitignore that keeps databases and secrets out of Git.
+## How the course works
 
-Set up the entire toolchain reproducibly with uv — one fixed Python plus SQLite, DuckDB, Datasette, and more — on Windows, macOS, or Linux, and verify it.
+The labs are based on practical challenges. The portfolio records the code, results and explanations that demonstrate the learning goals, and the final project brings these skills together. The checkpoints give feedback on what I can improve before the final assessment.
 
-Explain — with a measurement, not a slide — the difference between an embedded database and a client/server database, and why most local apps should not run a server.
-
-Load real rows into SQLite and query them from Python using bound parameters.
-
-Take a first LLM-generated query, run it, and begin the habit that defines this course: verify before you trust.
+[Course assessment](https://github.com/iotempire/iotempire-teaching/blob/main/full-classes/hsbi-databases-10d/syllabus.md#assessment-project-work-20-points) · [Early project idea](story-seed.md)
 
 ## Setup and SQLite shell
 

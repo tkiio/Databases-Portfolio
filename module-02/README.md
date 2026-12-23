@@ -2,18 +2,13 @@
 
 This module studies entities, keys, relationships, cardinality, normalization, and integrity constraints by auditing a deliberately flawed maintenance database.
 
-🎯 Learning Goals
+## Learning goals and evidence
 
-This module gives you the opportunity to explore conceptual data modeling and requirements analysis and achieve competency in reading, critiquing, and formalizing a data model.
-
-By the end of this module, you can:
-
-- Reconstruct an ER/EER model (entities, attributes, keys, relationships, cardinalities) from an undocumented SQL schema.
-- Identify integrity defects — missing foreign keys, orphan rows, redundant data, normalization violations — with queries, not intuition.
-- Distinguish an entity relationship from an attribute, and a surrogate key from a natural key, and justify the choice.
-- Express a schema as a code-first data contract (Pydantic / SQLAlchemy) that an application can enforce.
-- Write the requirements the schema forgot: the business rules nobody encoded.
-
+1. Reconstruct an ER/EER model, including entities, attributes, keys, relationships and cardinalities. — [ER audit](er-audit.md) · [Study sketches](study-log.md)
+2. Prove integrity defects, including missing foreign keys, orphan rows, redundant data and normalization violations. — [Integrity audit findings](integrity-audit.md) · [SQL checks](integrity-audit.sql)
+3. Distinguish entities, attributes, relationships and natural versus surrogate keys. — [Study log](study-log.md) · [Key design](contract-notes.md)
+4. Express a schema as a code-first contract with Pydantic and SQLAlchemy. — [Python contract](contract.py) · [Corrected DDL](contract-ddl.sql)
+5. Write the business requirements that the original schema failed to enforce. — [ER audit](er-audit.md) · [Repaired contract](contract-notes.md)
 
 ## Portfolio evidence
 

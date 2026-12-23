@@ -2,15 +2,13 @@
 
 My focus in this module is choosing an engine based on the work it has to do. The race was the most interesting part for me, but the small-write test shows why a fast reporting engine is not automatically the best place for live updates.
 
-## Learning goals
+## Learning goals and evidence
 
-By the end of this module, you can:
-
-1. Move a table from SQLite into Parquet reproducibly.
-2. Compare the same aggregates in SQLite and DuckDB using interleaved runs and medians.
-3. Read EXPLAIN ANALYZE and identify the main operator and row counts.
-4. State, with a number, where DuckDB is the wrong engine.
-5. Recommend what moves to an analytical copy and how it stays fresh.
+1. Move a SQLite table into Parquet reproducibly. — [Preparation script](prepare.py) · [Parquet script](to_parquet.py) · [Counts and sizes](evidence/sizes.txt)
+2. Compare identical aggregates in SQLite and DuckDB using interleaved runs and medians. — [Race script](race.py) · [Timing table](timings.md)
+3. Read EXPLAIN ANALYZE and identify the dominant operator and row counts. — [Full plans](evidence/plans.txt) · [Operator explanation](duckdb-notes.md#reading-the-plan)
+4. Use measurements to show where DuckDB is a poor engine choice. — [Insert and lookup benchmark](evidence/boundary.txt)
+5. Recommend what moves to an analytical copy and how to keep it fresh. — [Memo](memo.md) · [Checked refresh runs](evidence/refresh-check.txt) · [Failed-copy test](evidence/refresh-failure.txt)
 
 ## My portfolio evidence
 

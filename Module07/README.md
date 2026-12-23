@@ -10,13 +10,13 @@ Our first query is to find players with the highest goals in a selected season, 
 
 The club names are real labels. All player profiles, registrations, fixtures and results are synthetic and are generated using Python. We use these records for the academic demo and clearly identify them as fictional.
 
-## Learning goals
+## Learning goals and evidence
 
-- Turn a user problem into a database, queries and an interface.
-- Generate and load data reproducibly, and understand what happens when loading it twice.
-- Explain a measured index decision using the query plan.
-- Enforce data rules and handle inputs with bound parameters.
-- Explain my own contribution and how it connects to the other members' work.
+1. Turn a named user’s problem into a schema, a first query and an interface. — [Project story](#the-story-and-project-idea) · [Team ER diagram](https://github.com/tmuswere/zimfootball-data/blob/main/docs/erd.md) · [Application queries](https://github.com/tmuswere/zimfootball-data/blob/main/queries.py)
+2. Build a reproducible, idempotent ingestion pipeline. — [Dataset generator](#my-contribution-as-member-2) · [Personal repeat-import proof](docs/replay-results.txt) · [Replay script](replay_seed.py)
+3. Prove a performance decision with EXPLAIN QUERY PLAN and timing. — [Index proof](docs/evidence.md#1-index)
+4. Enforce a domain rule and secure external inputs. — [Integrity evidence](docs/evidence.md#3-integrity) · [Bound-input evidence](docs/evidence.md#2-injection)
+5. Demo the system and defend my own contribution. — [My merged pull request](https://github.com/tmuswere/zimfootball-data/pull/2) · [My reflection](../Reflections/ref07.md) · [Application rebuild and test output](docs/test-results.txt)
 
 ## Team and roles
 
@@ -98,7 +98,19 @@ uv run python scripts/export_parquet.py
 
 The build creates the operational SQLite database and analytical snapshots. Both initialization scripts protect existing outputs from being overwritten. The team currently uses a reproducible fresh-database build; the SQL seed itself has primary-key conflicts if loaded twice into the same populated database.
 
-To verify and open the application:
+### Repeat-import verification
+
+I also tested a separate replay of the team seed. [replay_seed.py](replay_seed.py) loads the same eight-table data in a disposable database twice. The second run compares existing rows with the expected rows before writing. My first attempt at using ON CONFLICT DO NOTHING hit the overlapping-registration BEFORE INSERT trigger even for an existing row. Checking equality before writing avoided that problem. The [actual results](docs/replay-results.txt) show all eight row counts unchanged on replay and no foreign-key violations. This is a personal demonstration alongside the team's fresh database build.
+
+From the personal portfolio root with the team repository next to it:
+
+~~~sh
+demo_dir="$(mktemp -d)"
+uv run python Module07/replay_seed.py ../zimfootball-data "$demo_dir/replay.db"
+uv run python Module07/replay_seed.py ../zimfootball-data "$demo_dir/replay.db"
+~~~
+
+To verify and open the application (from the team project directory):
 
 ~~~sh
 uv run python -m unittest discover -s tests -v

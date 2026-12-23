@@ -2,15 +2,13 @@
 
 In this module, my focus is on how the way tables are designed affects repeated data, updates, storage and query speed. My main question is whether making a dashboard faster is worth keeping another copy of its data.
 
-## Learning goals
+## Learning goals and evidence
 
-By the end of this module, you can:
-
-1. Derive functional dependencies and identify candidate keys.
-2. Normalize a relation to 1NF, 2NF and 3NF, explaining the anomaly each step removes.
-3. Denormalize deliberately for a frequent read and predict the cost on writes and storage.
-4. Measure query latency, write cost and database size before and after.
-5. Defend a schema design based on the workload and measured results.
+1. Derive functional dependencies and identify candidate keys. — [FD comparison](fd-comparison.md)
+2. Normalize to 1NF, 2NF and 3NF and explain which anomalies disappear. — [Normalization steps](normalization-notes.md) · [Anomaly output](evidence/anomalies.txt) · [3NF SQL](normalize.sql)
+3. Denormalize a frequent read and predict the price of repeated data. — [Report DDL](report.sql) · [Update and storage comparison](benchmark-results.md)
+4. Measure query latency, write cost and storage before and after. — [Benchmark table](benchmark-results.md) · [Plans and raw timings](evidence/benchmark.txt)
+5. Defend a schema design using measured results. — [Recommendation memo](recommendation.md)
 
 ## My work by round
 

@@ -2,15 +2,13 @@
 
 This module makes a local SQLite database check its own data. A faulty sensor or a replayed CSV should not silently create invalid or duplicate readings.
 
-## Learning goals
+## Learning goals and evidence
 
-By the end of this module, you can:
-
-1. Create tables with `NOT NULL`, `UNIQUE`, `CHECK`, `PRIMARY KEY`, `FOREIGN KEY`, and `STRICT` typing.
-2. Use generated columns to derive values in the database engine.
-3. Write triggers that enforce rules and maintain alarm/audit tables automatically.
-4. Use DML, including `UPSERT ... ON CONFLICT`, for ingestion without duplicate readings.
-5. Explain how server access control differs from permissions and read-only connections in a local SQLite application.
+1. Create tables with NOT NULL, UNIQUE, CHECK, PRIMARY KEY, FOREIGN KEY and STRICT typing. — [Schema](setup.sql) · [Constraint rejections](evidence/constraints.txt)
+2. Use generated columns to derive values in the database engine. — [Generated-column SQL](setup.sql) · [Measured values](evidence/constraints.txt)
+3. Write triggers that enforce rules and maintain alarms and audit records. — [Trigger DDL](triggers.sql) · [Output and errors](evidence/triggers.txt) · [Cost measurements](evidence/trigger-cost.txt)
+4. Use UPSERT for repeatable ingestion without duplicate readings. — [Loader](ingest.py) · [UPSERT SQL](upsert.sql) · [Double-run proof](evidence/upsert.txt)
+5. Explain server access control and local SQLite read-only and file permissions. — [Access-control demonstration](evidence/access-control.txt) · [Comparison](integrity-notes.md#access-control-comparison)
 
 ## What is ready
 

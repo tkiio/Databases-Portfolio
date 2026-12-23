@@ -62,6 +62,8 @@ AI helped with my data generation, adaptation and verification. These are three 
 
 [Original dataset verification and AI disclosure](https://github.com/tmuswere/zimfootball-data/blob/main/docs/dataset-verification.md)
 
+The personal repeat-import demonstration also caught a trigger interaction. ON CONFLICT DO NOTHING still ran the BEFORE INSERT overlap check. The revised script checks the actual rows before deciding whether to write. [Replay results](replay-results.txt) · [Replay script](../replay_seed.py)
+
 ## 5. Size and final checks
 
 | Item | Observed value |

@@ -1,0 +1,24 @@
+First import:
+team: 0 -> 6
+player: 0 -> 120
+competition: 0 -> 1
+season: 0 -> 2
+player_spell: 0 -> 132
+match: 0 -> 60
+appearance: 0 -> 1320
+match_event: 0 -> 470
+All imported records match the seed; no foreign-key violations.
+Second import of the identical seed:
+team: 6 -> 6
+player: 120 -> 120
+competition: 1 -> 1
+season: 2 -> 2
+player_spell: 132 -> 132
+match: 60 -> 60
+appearance: 1320 -> 1320
+match_event: 470 -> 470
+All imported records match the seed; no foreign-key violations.
+
+Separate conflict check (changed one existing player name before replay):
+Different existing data rejected: player differs from the seed; the import will be rolled back.
+Existing changed value preserved.

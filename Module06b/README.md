@@ -2,13 +2,13 @@
 
 My main question in this module is whether different workloads really need different engines. The decision should depend on the data and the evidence, including the extra work involved in keeping another copy up to date.
 
-## Learning goals
+## Learning goals and evidence
 
-- Query and index SQLite JSON fields.
-- Measure a key/value workload and choose a storage shape.
-- Explain ACID, BASE and the CAP theorem using the lab examples.
-- Defend an engine choice with a result from the portfolio.
-- Explain what changes with a shared database server.
+1. Store and query semi-structured JSON using json_extract, json_each and an expression index. — [JSON script](json_bench.py) · [Results and plans](evidence/json-output.txt)
+2. Implement and evaluate a key/value access pattern against SQLite. — [Benchmark script](kv_compare.py) · [Measured results](evidence/kv-output.txt)
+3. Explain ACID, BASE and CAP using the lab systems. — [Theory notes](#theory-i-want-to-remember) · [Server observations](#three-observations)
+4. Defend the engine choice for each workload with evidence. — [Decision record](#task-3--my-decision-record)
+5. Explain what changes when a database lives on a separate server. — [Lock snapshot](evidence/postgres-row-lock.csv) · [Server test](evidence/postgres-server-test.txt) · [Final screenshot](evidence/postgres-final-table.png)
 
 ## Task 1 — Shared PostgreSQL activity
 

@@ -5,3 +5,5 @@ The hardest part was coming up with the functional dependencies and deciding whi
 I used AI help with the SQL and benchmarks. The result I want to remember is the site update. It touched one row in the normalized tables and 4,000 in the report copy. The two dashboard queries returned the same totals. I can see why a report copy is useful and why someone needs to look after the refresh.
 
 My question for the pod is whether a past job should show the part's current price or what we actually paid at the time.
+
+I can use the number of rows changed and the benchmark to explain why I would keep the main data normalized. [Module 5 results](../Module05/README.md)
