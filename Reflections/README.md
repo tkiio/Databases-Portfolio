@@ -9,5 +9,6 @@ My notes on what worked, what I struggled with, and how I checked my understandi
 - [Module 5 — Normalization and reporting](ref05.md)
 - [Module 6a — SQLite and DuckDB](ref06a.md)
 - [Module 6b — Choosing a database](ref06b.md)
+- [Module 7 — ZimScout final project](ref07.md)
 
 [Portfolio home](../README.md)

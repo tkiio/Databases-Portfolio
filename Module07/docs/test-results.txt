@@ -1,0 +1,127 @@
+Executing 01_schema.sql...
+Executing 03_integrity.sql...
+Executing 02_seed.sql...
+Executing 04_views.sql...
+Executing 06_indexes.sql...
+Executing 07_json.sql...
+Foreign key checks passed.
+Database created successfully.
+/private/tmp/zim-final-verify.XOK293d6/data/zimfootball.db
+Source records: 1320
+Columns: ['appearance_id', 'player_id', 'match_id', 'team_id', 'competition_id', 'season_id', 'season', 'match_date', 'minutes_played', 'started', 'goals', 'assists', 'yellow_cards', 'red_cards']
+goals: 168
+assists: 124
+yellow_cards: 171
+red_cards: 7
+
+--- EXPORT RESULTS ---
+SQLite records: 1320
+Parquet records: 1320
+SQLite size: 65536 bytes
+Parquet size: 8321 bytes
+Event totals verification: PASSED
+Row count verification: PASSED
+Export completed successfully
+test_analytical_queries (test_analytics.TestAnalytics.test_analytical_queries) ... ok
+test_full_record_verification (test_analytics.TestAnalytics.test_full_record_verification) ... ok
+test_row_counts (test_analytics.TestAnalytics.test_row_counts) ... ok
+test_sha256_verification (test_analytics.TestAnalytics.test_sha256_verification) ... ok
+test_snapshot_files (test_analytics.TestAnalytics.test_snapshot_files) ... ok
+test_unique_appearance_ids (test_analytics.TestAnalytics.test_unique_appearance_ids) ... ok
+test_json_expression_index (test_analytics.TestJSON.test_json_expression_index) ... ok
+test_bar_widths (test_comparison.TestPlayerComparison.test_bar_widths) ... ok
+test_comparison_returns_two_players (test_comparison.TestPlayerComparison.test_comparison_returns_two_players) ... ok
+test_invalid_player_rejected (test_comparison.TestPlayerComparison.test_invalid_player_rejected) ... ok
+test_preselected_player (test_comparison.TestPlayerComparison.test_preselected_player) ... ok
+test_profile_consistency (test_comparison.TestPlayerComparison.test_profile_consistency) ... ok
+test_same_player_rejected (test_comparison.TestPlayerComparison.test_same_player_rejected) ... ok
+test_season_consistency (test_comparison.TestPlayerComparison.test_season_consistency) ... ok
+test_assists (test_dataset.DatasetTests.test_assists) ... ok
+test_counts (test_dataset.DatasetTests.test_counts) ... ok
+test_foreign_keys (test_dataset.DatasetTests.test_foreign_keys) ... ok
+test_lineups (test_dataset.DatasetTests.test_lineups) ... ok
+test_match_dates (test_dataset.DatasetTests.test_match_dates) ... ok
+test_registration (test_dataset.DatasetTests.test_registration) ... ok
+test_reproducibility (test_dataset.DatasetTests.test_reproducibility) ... ok
+test_round_robin (test_dataset.DatasetTests.test_round_robin) ... ok
+test_scores (test_dataset.DatasetTests.test_scores) ... ok
+test_squad_positions_at_start_of_each_season (test_dataset.DatasetTests.test_squad_positions_at_start_of_each_season) ... ok
+test_assist_mismatch (test_integrity.IntegrityTests.test_assist_mismatch) ... ok
+test_cancel_existing_match (test_integrity.IntegrityTests.test_cancel_existing_match) ... ok
+test_delete_registration (test_integrity.IntegrityTests.test_delete_registration) ... ok
+test_match_date (test_integrity.IntegrityTests.test_match_date) ... ok
+test_match_insert_date (test_integrity.IntegrityTests.test_match_insert_date) ... ok
+test_overlap_insert (test_integrity.IntegrityTests.test_overlap_insert) ... ok
+test_overlap_update (test_integrity.IntegrityTests.test_overlap_update) ... ok
+test_scheduled_appearance (test_integrity.IntegrityTests.test_scheduled_appearance) ... ok
+test_score_discrepancy (test_integrity.IntegrityTests.test_score_discrepancy) ... ok
+test_seed_compatible (test_integrity.IntegrityTests.test_seed_compatible) ... ok
+test_shorten_season (test_integrity.IntegrityTests.test_shorten_season) ... ok
+test_unregistered_player (test_integrity.IntegrityTests.test_unregistered_player) ... ok
+test_wrong_team (test_integrity.IntegrityTests.test_wrong_team) ... ok
+test_league_standings (test_match_queries.TestMatchQueries.test_league_standings) ... ok
+test_match_details (test_match_queries.TestMatchQueries.test_match_details) ... ok
+test_match_directory (test_match_queries.TestMatchQueries.test_match_directory) ... ok
+test_missing_match (test_match_queries.TestMatchQueries.test_missing_match) ... ok
+test_all_models_accept_valid_data (test_models.TestModels.test_all_models_accept_valid_data) ... ok
+test_invalid_player_position_rejected (test_models.TestModels.test_invalid_player_position_rejected) ... ok
+test_database_sessions (test_orm.TestORM.test_database_sessions) ... ok
+test_database_table_mappings (test_orm.TestORM.test_database_table_mappings) ... ok
+test_foreign_keys_enabled (test_orm.TestORM.test_foreign_keys_enabled) ... ok
+test_orm_relationships (test_orm.TestORM.test_orm_relationships) ... ok
+test_empty_results (test_pagination.TestPagination.test_empty_results) ... ok
+test_excessive_page (test_pagination.TestPagination.test_excessive_page) ... ok
+test_invalid_page (test_pagination.TestPagination.test_invalid_page) ... ok
+test_invalid_page_size (test_pagination.TestPagination.test_invalid_page_size) ... ok
+test_match_filter (test_pagination.TestPagination.test_match_filter) ... ok
+test_match_page_coverage (test_pagination.TestPagination.test_match_page_coverage) ... ok
+test_match_page_size (test_pagination.TestPagination.test_match_page_size) ... ok
+test_player_page_coverage (test_pagination.TestPagination.test_player_page_coverage) ... ok
+test_player_page_size (test_pagination.TestPagination.test_player_page_size) ... ok
+test_position_filter (test_pagination.TestPagination.test_position_filter) ... ok
+test_dataset_size (test_performance.TestPerformance.test_dataset_size) ... ok
+test_event_relationships (test_performance.TestPerformance.test_event_relationships) ... ok
+test_index_preserves_results (test_performance.TestPerformance.test_index_preserves_results) ... ok
+test_normalization (test_performance.TestPerformance.test_normalization) ... ok
+test_production_indexes (test_performance.TestPerformance.test_production_indexes) ... ok
+test_appearance_grain (test_reports.Reports.test_appearance_grain) ... ok
+test_events (test_reports.Reports.test_events) ... ok
+test_fixtures (test_reports.Reports.test_fixtures) ... ok
+test_integrity (test_reports.Reports.test_integrity) ... ok
+test_minutes (test_reports.Reports.test_minutes) ... ok
+test_per90 (test_reports.Reports.test_per90) ... ok
+test_player_club_season_stats (test_reports.Reports.test_player_club_season_stats) ... ok
+test_profiles (test_reports.Reports.test_profiles) ... ok
+test_reports_execute (test_reports.Reports.test_reports_execute) ... ok
+test_schema_eight_tables (test_reports.Reports.test_schema_eight_tables) ... ok
+test_season_totals (test_reports.Reports.test_season_totals) ... ok
+test_standings (test_reports.Reports.test_standings) ... ok
+test_transfers (test_reports.Reports.test_transfers) ... ok
+test_zero_appearance (test_reports.Reports.test_zero_appearance) ... ok
+test_database_tables (test_schema.TestSchema.test_database_tables) ... ok
+test_foreign_key_enforcement (test_schema.TestSchema.test_foreign_key_enforcement) ... ok
+test_foreign_key_rejection (test_schema.TestSchema.test_foreign_key_rejection) ... ok
+test_cleanup_on_invalid_seed (test_web_data.TestWebData.test_cleanup_on_invalid_seed) ... ok
+test_homepage (test_web_data.TestWebData.test_homepage) ... ok
+test_no_overwrite (test_web_data.TestWebData.test_no_overwrite) ... ok
+test_read_only (test_web_data.TestWebData.test_read_only) ... ok
+
+----------------------------------------------------------------------
+Ran 83 tests in 0.580s
+
+OK
+team 6
+player 120
+season 2
+match 60
+appearance 1320
+player_spell 132
+match_event 470
+player_metadata 0
+Operational DB bytes: 241664
+Analytical SQLite bytes: 65536
+Parquet bytes: 8321
+Unsafe name lookup rows: 120
+Bound name lookup rows: 0
+Bound normal name lookup rows: 1
+FK violations: []

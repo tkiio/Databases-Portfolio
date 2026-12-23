@@ -11,6 +11,7 @@ These are my notes and lab results from the HSBI Databases course.
 - [Module 5](Module05/README.md)
 - [Module 6a](Module06a/README.md)
 - [Module 6b](Module06b/README.md)
+- [Module 7 – Final project: ZimScout](Module07/README.md)
 - [Reflection 1](Reflections/ref01.md)
 - [Reflection 2](Reflections/ref02.md)
 - [Reflection 3](Reflections/ref03.md)
@@ -18,7 +19,12 @@ These are my notes and lab results from the HSBI Databases course.
 - [Reflection 5](Reflections/ref05.md)
 - [Reflection 6a](Reflections/ref06a.md)
 - [Reflection 6b](Reflections/ref06b.md)
+- [Reflection 7](Reflections/ref07.md)
 - [Hardware inventory](Hardware/README.md)
+
+## Final project
+
+Our team built [ZimScout](https://github.com/tmuswere/zimfootball-data), a football statistics website. My part was synthetic data generation and dataset testing. [My final project entry](Module07/README.md) · [Evidence](Module07/docs/evidence.md) · [My pull request](https://github.com/tmuswere/zimfootball-data/pull/2)
 
 ## Checkpoint 2
 
